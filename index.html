@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histoire de la Mode & du Genre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --primary: #2c3e50;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-secondary: #7f8c8d;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --nav-border: rgba(0,0,0,0.1);
+            
+            /* Dimensions */
+            --nav-height-mobile: 70px;
+            --nav-height-desktop: 60px;
+            
+            /* Couleurs des Modules (Thématiques Mode) */
+            --mod1: #8e44ad; /* Violet - Genre & Distinction */
+            --mod2: #3498db; /* Bleu - Enfant Ancien */
+            --mod3: #f1c40f; /* Or - Années Folles/Garçonne */
+            --mod4: #e74c3c; /* Rouge - Industrie/Marques */
+            --mod5: #1abc9c; /* Turquoise - Unisexe/Moderne */
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary: #ecf0f1;
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --text: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --nav-bg: rgba(30, 30, 30, 0.95);
+            --nav-border: rgba(255,255,255,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: calc(var(--nav-height-mobile) + 30px);
+            padding-top: 60px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 20px;
+                padding-top: calc(var(--nav-height-desktop) + 40px);
+            }
+        }
+
+        /* --- HEADER & DARK MODE TOGGLE --- */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 900;
+            background: var(--nav-bg);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--nav-border);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--nav-border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .theme-toggle:active { transform: scale(0.9); }
+        .theme-toggle svg { width: 20px; height: 20px; fill: var(--text); }
+
+        /* --- NAVIGATION --- */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height-mobile);
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--nav-border);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .nav-bar {
+                top: 0;
+                bottom: auto;
+                height: var(--nav-height-desktop);
+                padding: 0 50px;
+                justify-content: center;
+                gap: 60px;
+                border-top: none;
+                border-bottom: 1px solid var(--nav-border);
+            }
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            width: 80px;
+        }
+
+        .nav-item.active {
+            color: var(--mod1);
+            font-weight: 600;
+        }
+        
+        .nav-item.active svg {
+            fill: var(--mod1);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--text-secondary);
+            transition: fill 0.3s;
+        }
+
+        /* --- CONTAINERS --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* --- COLORS & TAGS --- */
+        .mod1-text { color: var(--mod1); }
+        .mod2-text { color: var(--mod2); }
+        .mod3-text { color: var(--mod3); }
+        .mod4-text { color: var(--mod4); }
+        .mod5-text { color: var(--mod5); }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            color: white;
+            margin-bottom: 5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .tag-mod1 { background-color: var(--mod1); }
+        .tag-mod2 { background-color: var(--mod2); }
+        .tag-mod3 { background-color: var(--mod3); }
+        .tag-mod4 { background-color: var(--mod4); }
+        .tag-mod5 { background-color: var(--mod5); }
+
+        /* --- COURS (ACCORDION) --- */
+        details {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--nav-border);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        summary {
+            padding: 18px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text);
+        }
+        
+        summary::-webkit-details-marker { display: none; }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after { transform: rotate(45deg); }
+
+        .course-content {
+            padding: 0 20px 20px 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: var(--text);
+            border-top: 1px solid var(--nav-border);
+        }
+
+        .course-content ul, .course-content ol { padding-left: 20px; margin-top: 10px; }
+        .course-content li { margin-bottom: 8px; }
+
+        /* Borders for modules */
+        .border-mod1 { border-left: 5px solid var(--mod1); }
+        .border-mod2 { border-left: 5px solid var(--mod2); }
+        .border-mod3 { border-left: 5px solid var(--mod3); }
+        .border-mod4 { border-left: 5px solid var(--mod4); }
+        .border-mod5 { border-left: 5px solid var(--mod5); }
+
+        /* --- FLASHCARDS SELECTION MENU --- */
+        .deck-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .deck-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid var(--nav-border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 140px;
+        }
+
+        .deck-card:active { transform: scale(0.96); }
+
+        .deck-icon { font-size: 2rem; margin-bottom: 10px; }
+        .deck-title { font-weight: 700; font-family: 'Montserrat'; font-size: 0.9rem; margin-bottom: 5px; }
+        .deck-count { font-size: 0.75rem; color: var(--text-secondary); }
+
+        /* --- FLASHCARDS PLAYER UI --- */
+        #flashcard-player {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .player-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: 'Poppins';
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .flashcard-scene {
+            width: 100%;
+            height: 350px; /* Taller for text */
+            perspective: 1000px;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid var(--nav-border);
+        }
+
+        .flashcard-front {
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .flashcard-back {
+            background-color: var(--card-bg);
+            color: var(--text);
+            transform: rotateY(180deg);
+            border-top: 5px solid; /* Color injected via JS */
+        }
+        
+        body.dark-mode .flashcard-back {
+            background-color: #252525;
+        }
+
+        .flashcard-term {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .flashcard-def {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .flashcard-hint {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .control-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--nav-border);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.1s;
+        }
+        
+        .control-btn:active { transform: scale(0.9); }
+        .control-btn svg { width: 24px; height: 24px; fill: var(--text); }
+
+        .progress-indicator {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* --- QCM --- */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--nav-border);
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 1px solid var(--nav-border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .quiz-option:hover {
+            filter: brightness(0.95);
+        }
+
+        .quiz-option.correct {
+            background-color: rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+            color: #2ecc71;
+            font-weight: 600;
+        }
+        
+        body.dark-mode .quiz-option.correct {
+             color: #2ecc71;
+             background-color: rgba(46, 204, 113, 0.1);
+        }
+
+        .quiz-option.wrong {
+            background-color: rgba(231, 76, 60, 0.2);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: var(--bg);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: none;
+            border-left: 4px solid;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-header">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Mode sombre">
+            <svg viewBox="0 0 24 24"><path d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.8-5.1-9.3-10.7C2.4,5.9,6.7,1.8,12,1.8c0.6,0,1.2,0.1,1.8,0.2c-0.7,0.8-1.1,1.8-1.1,2.9c0,2.3,1.9,4.2,4.2,4.2c1.1,0,2.1-0.4,2.9-1.1c0.1,0.6,0.1,1.2,0.1,1.9C19.9,15.6,16.4,19.1,12.1,22z"/></svg>
+        </button>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('cours', this)">
+            <div class="nav-icon">
+                <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            </div>
+            <span>Cours</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('flashcards', this)">
+            <div class="nav-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-1 14H5c-.55 0-1-.45-1-1V8c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v9c0 .55-.45 1-1 1z"/></svg>
+            </div>
+            <span>Flashcards</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('qcm', this)">
+            <div class="nav-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <span>QCM</span>
+        </div>
+    </nav>
+
+    <div id="cours" class="container active">
+        <h1>Histoire de la Mode</h1>
+        <p style="text-align:center; margin-bottom:20px; font-size:0.85rem; color:var(--text-secondary);">Synthèse des CM1, CM2 et CM3.</p>
+
+        <details class="border-mod1">
+            <summary>Module 1 : Masculin / Féminin</summary>
+            <div class="course-content">
+                <span class="tag tag-mod1">Distinction des sexes</span>
+                <p>Ce module analyse les signes visuels puissants qui ont historiquement distingué les hommes des femmes dans la mode occidentale, de la Renaissance à nos jours.</p>
+                
+                <h2 class="mod1-text">1. Une histoire de poils</h2>
+                <p>La pilosité faciale est un marqueur de virilité cyclique.</p>
+                <ul>
+                    <li><strong>Renaissance :</strong> La barbe est valorisée (ex: François Ier, Henri VIII).</li>
+                    <li><strong>XVIIe/XVIIIe s. :</strong> L'homme de cour est glabre (Louis XIV) mais porte des perruques.</li>
+                    <li><strong>XIXe s. :</strong> Retour de la barbe et de la moustache (Romantisme, Victor Hugo) comme signe de gravité et de pouvoir.</li>
+                    <li><strong>XXe s. :</strong> L'homme moderne est rasé de près (Valentino), avant le retour du "hipster" au XXIe siècle.</li>
+                    <li><strong>Femmes :</strong> La norme est l'absence de poil. Les femmes à barbe (Clémentine Delait) sont exhibées comme des phénomènes de foire. À la Libération (1945), les femmes tondues subissent une humiliation genrée (perte de la chevelure = perte de féminité).</li>
+                </ul>
+
+                <h2 class="mod1-text">2. La contrainte au corps</h2>
+                <p>La mode a historiquement contraint le corps féminin pour le modeler selon un idéal artificiel.</p>
+                <ul>
+                    <li><strong>Le Corset :</strong> Structure rigide (baleines) qui affine la taille et soutient la poitrine. Symbole de la contrainte bourgeoise au XIXe siècle.</li>
+                    <li><strong>La Crinoline (XIXe) :</strong> Cage métallique donnant une ampleur énorme à la jupe, entravant le mouvement mais signifiant le statut social (femme-objet qui ne travaille pas).</li>
+                    <li><strong>L'homme :</strong> Renonce à la parure (« Grande Renonciation » du XIXe). Le costume sombre et sobre devient la norme du pouvoir bourgeois et industriel.</li>
+                </ul>
+
+                <h2 class="mod1-text">3. Robes et Pantalons</h2>
+                <p><strong>La Robe :</strong> Historiquement, elle était portée par les deux sexes (surtout les enfants, voir Module 2). Elle devient exclusivement féminine à l'âge adulte.</p>
+                <p><strong>Le Pantalon :</strong> Symbole de pouvoir masculin. Interdit aux femmes (Ordonnance de 1800 à Paris). Son adoption par les femmes est lente : bloomer (sport), pantalon de travail (guerres mondiales), puis mode unisexe (années 60/70).</p>
+                <p><strong>Les Talons :</strong> Inventés pour les hommes (cavaliers perses, Louis XIV et ses talons rouges), ils basculent dans le vestiaire féminin au XVIIIe siècle pour devenir un fétiche de la féminité (Stilettos, Louboutin).</p>
+            </div>
+        </details>
+
+        <details class="border-mod2">
+            <summary>Module 2 : L'Enfant (XVIe - XIXe)</summary>
+            <div class="course-content">
+                <span class="tag tag-mod2">Histoire de l'enfance</span>
+                
+                <h2 class="mod2-text">1. Le corps inachevé (0-2 ans)</h2>
+                <p>Jusqu'au XVIIIe siècle, le nourrisson est vu comme une "cire molle" qu'il faut façonner.</p>
+                <ul>
+                    <li><strong>L'emmaillotement :</strong> Le bébé est enserré dans des bandelettes pour que ses membres poussent droit (vision orthopédique).</li>
+                    <li><strong>Le Bonnet :</strong> Obligatoire jour et nuit pour "fermer la fontanelle" et protéger le cerveau.</li>
+                </ul>
+
+                <h2 class="mod2-text">2. La Robe Unisexe (jusqu'à 6-7 ans)</h2>
+                <p>Jusqu'au début du XXe siècle, <strong>garçons et filles portent la robe</strong> durant la petite enfance.</p>
+                <ul>
+                    <li>Raisons pratiques : facilite l'apprentissage de la propreté (pas de braguette compliquée).</li>
+                    <li><strong>Le passage aux chausses (Breeching) :</strong> Vers 7 ans, le garçon quitte la robe pour le pantalon. C'est un rite de passage masculin marquant la sortie du monde des femmes pour celui des hommes.</li>
+                </ul>
+
+                <h2 class="mod2-text">3. Vers une mode enfantine (XVIIIe s.)</h2>
+                <p>Sous l'influence des Lumières (Rousseau) et de l'hygiénisme :</p>
+                <ul>
+                    <li>Abandon progressif de l'emmaillotement.</li>
+                    <li>Invention de vêtements spécifiques laissant le corps libre (ex: le costume à la matelot ou "Skeleton suit" pour les garçons).</li>
+                    <li>La mode enfantine cesse d'être une simple "miniature" de la mode adulte.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="border-mod3">
+            <summary>Module 3 : La Garçonne (1920-1929)</summary>
+            <div class="course-content">
+                <span class="tag tag-mod3">Années Folles</span>
+                <p>Après la Première Guerre Mondiale, une révolution vestimentaire et sociale s'opère.</p>
+
+                <h2 class="mod3-text">1. Le contexte et le Mythe</h2>
+                <p>Les femmes ont travaillé pendant la guerre et acquis de l'indépendance. Le roman <strong>"La Garçonne"</strong> de Victor Margueritte (1922) fait scandale : il décrit une femme libre, sexuellement émancipée, qui fume et travaille. Le livre cristallise les peurs conservatrices (baisse de la natalité, confusion des genres).</p>
+
+                <h2 class="mod3-text">2. L'apparence "Garçonne"</h2>
+                <p>La silhouette change radicalement pour gommer les courbes maternelles (seins, hanches) :</p>
+                <ul>
+                    <li><strong>Coiffure :</strong> Cheveux courts (coupe au carré, à la Jeanne d'Arc). Chanson populaire : "Elle s'était fait couper les cheveux".</li>
+                    <li><strong>Ligne :</strong> Tubulaire, taille basse, jambes dévoilées (jupe au genou).</li>
+                    <li><strong>Designers :</strong> <strong>Coco Chanel</strong> (simplicité, jersey, noir), <strong>Jean Patou</strong> (sportswear, "Huile de Chaldée" pour le bronzage).</li>
+                </ul>
+
+                <h2 class="mod3-text">3. Modernité et Sport</h2>
+                <p>Le corps doit être svelte, bronzé et sportif. <strong>Suzanne Lenglen</strong> (tennis) choque en jouant en jupe courte et bras nus. C'est l'essor de la cosmétique moderne (L'Oréal, vernis, rouge à lèvres visible).</p>
+            </div>
+        </details>
+
+        <details class="border-mod4">
+            <summary>Module 4 : L'Industrie de la Mode Enfant</summary>
+            <div class="course-content">
+                <span class="tag tag-mod4">Marques & Confection</span>
+                <p>Au XXe siècle, la mode enfantine devient un secteur économique majeur.</p>
+
+                <h2 class="mod4-text">1. La Confection Industrielle</h2>
+                <p>Passage du "fait maison" au prêt-à-porter. Développement des tailles standardisées (stature, âge).</p>
+                <p>La bonneterie (maille) explose car elle est confortable et extensible.</p>
+
+                <h2 class="mod4-text">2. Les Marques Emblématiques</h2>
+                <ul>
+                    <li><strong>Petit Bateau :</strong> Invente la "petite culotte" (sans jambes) en coupant les jambes du caleçon long (1918). Devient le standard du sous-vêtement enfant (coton, confort).</li>
+                    <li><strong>Babygro :</strong> Combinaison extensible en éponge venue des USA (années 50/60). Libère le mouvement du bébé.</li>
+                    <li><strong>Prisunic :</strong> Démocratise la mode enfantine stylée et pas chère dans les années 60/70.</li>
+                    <li><strong>Luxe et Créateurs :</strong> <strong>Jeanne Lanvin</strong> a commencé par habiller sa fille Marguerite (logo mère/fille). <strong>Baby Dior</strong>, <strong>Bonpoint</strong> (1975) créent le segment haut de gamme.</li>
+                </ul>
+
+                <h2 class="mod4-text">3. L'Uniforme Scolaire</h2>
+                <p>En France, la blouse fut longtemps l'uniforme de l'école républicaine (gommant les inégalités sociales). Le costume marin fut aussi un grand classique bourgeois.</p>
+            </div>
+        </details>
+
+        <details class="border-mod5">
+            <summary>Module 5 : Vers l'Unisexe & la Modernité</summary>
+            <div class="course-content">
+                <span class="tag tag-mod5">Années 60 à 2000</span>
+                <p>Une révolution culturelle qui brouille les pistes.</p>
+
+                <h2 class="mod5-text">1. La Révolution des années 60/70</h2>
+                <p>Le "Youthquake" (tremblement de terre de la jeunesse) change la donne.</p>
+                <ul>
+                    <li><strong>Le Jeans :</strong> Vêtement de travail devenu symbole de la jeunesse rebelle, puis vêtement unisexe par excellence.</li>
+                    <li><strong>Le T-shirt :</strong> Autre basique unisexe.</li>
+                    <li><strong>La Mini-jupe :</strong> (Mary Quant, Courrèges). Libération du corps féminin.</li>
+                    <li><strong>Mode "Ado" :</strong> L'adolescence devient une classe d'âge cible pour le marketing (marques comme <em>Salut les Copains</em>, <em>Kickers</em>).</li>
+                </ul>
+
+                <h2 class="mod5-text">2. Rose et Bleu : Une construction récente</h2>
+                <p>Contrairement aux idées reçues, l'association Rose=Fille et Bleu=Garçon ne se fixe vraiment que dans les années 1930-1950. Auparavant, le rose (dérivé du rouge, couleur guerrière) était parfois pour les garçons, et le bleu (couleur de la Vierge) pour les filles.</p>
+
+                <h2 class="mod5-text">3. Enjeux contemporains</h2>
+                <p>Aujourd'hui, tension entre une offre très genrée (marketing "princesse" vs "héros") et un retour à l'unisexe ou au "no-gender" pour l'égalité (campagnes de pub, vêtements neutres).</p>
+            </div>
+        </details>
+    </div>
+
+    <div id="flashcards" class="container">
+        <div id="deck-selection">
+            <h1>Réviser par Thème</h1>
+            <div class="deck-grid">
+                <div class="deck-card" onclick="startDeck(1)" style="border-color: var(--mod1)">
+                    <div class="deck-icon">♂️♀️</div>
+                    <div class="deck-title" style="color:var(--mod1)">Masculin / Féminin</div>
+                    <div class="deck-count">Module 1</div>
+                </div>
+                <div class="deck-card" onclick="startDeck(2)" style="border-color: var(--mod2)">
+                    <div class="deck-icon">👶</div>
+                    <div class="deck-title" style="color:var(--mod2)">L'Enfant (XVI-XIX)</div>
+                    <div class="deck-count">Module 2</div>
+                </div>
+                <div class="deck-card" onclick="startDeck(3)" style="border-color: var(--mod3)">
+                    <div class="deck-icon">💇‍♀️</div>
+                    <div class="deck-title" style="color:var(--mod3)">La Garçonne</div>
+                    <div class="deck-count">Module 3</div>
+                </div>
+                <div class="deck-card" onclick="startDeck(4)" style="border-color: var(--mod4)">
+                    <div class="deck-icon">🏭</div>
+                    <div class="deck-title" style="color:var(--mod4)">Marques & Industrie</div>
+                    <div class="deck-count">Module 4</div>
+                </div>
+                <div class="deck-card" onclick="startDeck(5)" style="border-color: var(--mod5)">
+                    <div class="deck-icon">👖</div>
+                    <div class="deck-title" style="color:var(--mod5)">Vers l'Unisexe</div>
+                    <div class="deck-count">Module 5</div>
+                </div>
+                <div class="deck-card" onclick="startDeck('all')" style="border-color: var(--primary)">
+                    <div class="deck-icon">🎓</div>
+                    <div class="deck-title">TOUT RÉVISER</div>
+                    <div class="deck-count">100 cartes</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="flashcard-player">
+            <div class="player-header">
+                <button class="back-btn" onclick="closeDeck()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                    Retour
+                </button>
+                <div class="progress-indicator" id="fc-progress">1 / 20</div>
+            </div>
+
+            <div class="flashcard-scene" onclick="flipCard()">
+                <div class="flashcard-inner" id="card-inner">
+                    <div class="flashcard-face flashcard-front">
+                        <span class="tag" id="fc-tag">Mod 1</span>
+                        <div class="flashcard-term" id="fc-term">Terme</div>
+                        <div class="flashcard-hint">Toucher pour retourner</div>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <div class="flashcard-def" id="fc-def">Définition</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-btn" onclick="prevCard()">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </div>
+                <div class="control-btn" onclick="nextCard()">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qcm" class="container">
+        <h1>Examen Blanc</h1>
+        <p style="text-align:center; margin-bottom:20px; font-size:0.85rem; color:var(--text-secondary);">50 Questions - Sans filtre - Correction immédiate</p>
+        
+        <div id="quiz-list">
+            </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        
+        const flashcardsData = [
+            // MODULE 1 : MASCULIN / FEMININ
+            { id: 1, mod: 1, term: "Barbe (Renaissance)", def: "Signe de virilité et de pouvoir (ex: François Ier, Henri VIII)." },
+            { id: 2, mod: 1, term: "L'homme glabre (XVIIe s.)", def: "Modèle de l'homme de cour sous Louis XIV. La pilosité est remplacée par la perruque." },
+            { id: 3, mod: 1, term: "Retour de la barbe (XIXe s.)", def: "Associée au sérieux, à la démocratie et à la respectabilité bourgeoise (ex: Victor Hugo)." },
+            { id: 4, mod: 1, term: "La Grande Renonciation", def: "Au XIXe s., les hommes renoncent aux couleurs vives et aux ornements pour le costume sombre." },
+            { id: 5, mod: 1, term: "Le Corset", def: "Sous-vêtement rigide (baleines) contraignant le corps féminin pour affiner la taille." },
+            { id: 6, mod: 1, term: "La Crinoline", def: "Structure en cage (XIXe s.) donnant un volume énorme à la jupe, entravant le mouvement." },
+            { id: 7, mod: 1, term: "Talons rouges", def: "Privilège aristocratique masculin sous Louis XIV, symbole de pouvoir." },
+            { id: 8, mod: 1, term: "Ordonnance de 1800", def: "Loi interdisant aux femmes de porter le pantalon à Paris (sauf autorisation médicale/travail)." },
+            { id: 9, mod: 1, term: "Bloomers", def: "Pantalon bouffant porté par les féministes américaines et pour le sport (vélo) au XIXe s." },
+            { id: 10, mod: 1, term: "Femmes tondues (1945)", def: "Punition genrée à la Libération. La perte des cheveux symbolise la perte de féminité." },
+            { id: 11, mod: 1, term: "La femme à barbe", def: "Phénomène de foire (ex: Clémentine Delait), trouble dans le genre exhibé." },
+            { id: 12, mod: 1, term: "Stiletto", def: "Talon aiguille (années 1950). Symbole d'une féminité érotisée et contrainte." },
+            { id: 13, mod: 1, term: "Chopines", def: "Chaussures à plateformes très hautes de la Renaissance (Venise), entravant la marche." },
+            { id: 14, mod: 1, term: "Jupe pour homme", def: "Tentative de créateurs (Jean Paul Gaultier) de briser le tabou du vêtement masculin." },
+            { id: 15, mod: 1, term: "Dandy", def: "Homme élégant du XIXe s. (Brummell) qui soigne son apparence avec sobriété et raffinement." },
+            { id: 16, mod: 1, term: "Culotte (Ancien Régime)", def: "Vêtement masculin s'arrêtant au genou, marqueur de l'aristocratie (vs Sans-Culotte)." },
+            { id: 17, mod: 1, term: "Pantalon (XIXe s.)", def: "Devient le vêtement exclusif de l'homme, symbole de l'action et du travail." },
+            { id: 18, mod: 1, term: "Vertugadin", def: "Ancêtre de la crinoline (XVIe s.), structure élargissant les hanches." },
+            { id: 19, mod: 1, term: "Cheveux longs (Femme)", def: "Historiquement signe de féminité, de séduction (Marie-Madeleine) et de fertilité." },
+            { id: 20, mod: 1, term: "Garçonne (Coiffure)", def: "Coupe courte des années 20, rupture majeure avec la norme capillaire féminine." },
+
+            // MODULE 2 : L'ENFANT (XVIe-XIXe)
+            { id: 21, mod: 2, term: "L'emmaillotement", def: "Technique consistant à serrer le bébé dans des langes pour que ses membres poussent droit." },
+            { id: 22, mod: 2, term: "Fonction de l'emmaillotement", def: "Orthopédique (redresser), protection (froid/chocs) et sociale (tranquillité)." },
+            { id: 23, mod: 2, term: "Le Bonnet (Béguin)", def: "Obligatoire pour l'enfant jusqu'au XXe s. pour protéger la fontanelle et le cerveau." },
+            { id: 24, mod: 2, term: "La Robe d'enfant", def: "Vêtement unisexe porté par les filles ET les garçons jusqu'à 6-7 ans." },
+            { id: 25, mod: 2, term: "Raison de la robe garçon", def: "Faciliter l'apprentissage de la propreté (pas de boutons/ponts complexes)." },
+            { id: 26, mod: 2, term: "Breeching (Passage aux chausses)", def: "Rite où le garçon quitte la robe pour le pantalon (vers 7 ans). Entrée dans le monde des hommes." },
+            { id: 27, mod: 2, term: "Lisières", def: "Rubans attachés aux vêtements des enfants pour les aider à marcher sans tomber." },
+            { id: 28, mod: 2, term: "Bourrelet", def: "Casque rembourré protégeant la tête de l'enfant qui apprend à marcher." },
+            { id: 29, mod: 2, term: "Jean-Jacques Rousseau", def: "Philosophe (L'Émile) qui critique l'emmaillotement et prône la liberté de mouvement." },
+            { id: 30, mod: 2, term: "Vêtement à l'anglaise (XVIIIe)", def: "Vêtements plus souples et confortables pour enfants, influencés par les Lumières." },
+            { id: 31, mod: 2, term: "Skeleton Suit", def: "Costume de garçon (fin XVIIIe) boutonné haut, permettant de bouger librement." },
+            { id: 32, mod: 2, term: "Costume marin", def: "Vêtement inspiré des uniformes de la Navy, très populaire au XIXe et XXe siècles." },
+            { id: 33, mod: 2, term: "Style Écossais", def: "Mode lancée par la Reine Victoria pour ses enfants (kilts, tartans)." },
+            { id: 34, mod: 2, term: "Miniature adulte", def: "Tendance ancienne à habiller l'enfant exactement comme un adulte en petit." },
+            { id: 35, mod: 2, term: "Tablier", def: "Vêtement de protection quasi universel pour les enfants à l'école." },
+            { id: 36, mod: 2, term: "Couleur Rose (Histoire)", def: "Longtemps associé au rouge (guerre) donc aux garçons avant de devenir 'fille'." },
+            { id: 37, mod: 2, term: "Couleur Bleue (Histoire)", def: "Associée à la Vierge Marie, donc longtemps portée par les filles." },
+            { id: 38, mod: 2, term: "Hygiénisme", def: "Mouvement médical du XIXe qui influence la mode (vêtements lavables, coton)." },
+            { id: 39, mod: 2, term: "Culotte courte", def: "Devient le marqueur du garçon (vs le pantalon long de l'homme) au XXe siècle." },
+            { id: 40, mod: 2, term: "Grenouillère", def: "Combinaison couvrant tout le corps, popularisée au XXe siècle." },
+
+            // MODULE 3 : LA GARÇONNE (1920s)
+            { id: 41, mod: 3, term: "La Garçonne (Roman)", def: "Roman de Victor Margueritte (1922). Héroïne émancipée, scandale moral." },
+            { id: 42, mod: 3, term: "Silhouette 1920", def: "Tubulaire, plate (seins et hanches gomés), taille basse, jambes dévoilées." },
+            { id: 43, mod: 3, term: "Coco Chanel", def: "Créatrice phare. Utilise le jersey, impose le noir, la simplicité et le confort." },
+            { id: 44, mod: 3, term: "Petite Robe Noire", def: "Création de Chanel (1926). 'La pauvreté pour milliardaires'. Standard de l'élégance." },
+            { id: 45, mod: 3, term: "Coupe à la garçonne", def: "Cheveux courts, nuque rase. Symbole d'émancipation et de rupture." },
+            { id: 46, mod: 3, term: "Jean Patou", def: "Couturier rival de Chanel. Pionnier du sportswear et du monogramme." },
+            { id: 47, mod: 3, term: "Suzanne Lenglen", def: "Joueuse de tennis. Choque et lance la mode sportive (jupes courtes, bandeau)." },
+            { id: 48, mod: 3, term: "Huile de Chaldée", def: "Premier produit solaire (Patou). Le bronzage devient à la mode (signe de loisir)." },
+            { id: 49, mod: 3, term: "Paul Morand", def: "Écrivain, proche de Chanel. A écrit 'L'Allure de Chanel'." },
+            { id: 50, mod: 3, term: "Sonia Delaunay", def: "Artiste. Applique l'art abstrait (simultanéisme) aux textiles et robes." },
+            { id: 51, mod: 3, term: "Josephine Baker", def: "Danseuse, icône des années folles. Influence la mode (coiffure plaquée)." },
+            { id: 52, mod: 3, term: "L'Echo de Paris", def: "Journal conservateur critiquant la mode garçonne comme une décadence." },
+            { id: 53, mod: 3, term: "Madeleine Vionnet", def: "Couturière architecte. Invente la coupe en biais qui moule le corps sans contraindre." },
+            { id: 54, mod: 3, term: "Jeanne Lanvin", def: "Propose une alternative à la garçonne : la 'Robe de style' (jupe bouffante)." },
+            { id: 55, mod: 3, term: "Maquillage 1920", def: "Devient visible et acceptable. Yeux charbonneux, bouche rouge, teint poudré." },
+            { id: 56, mod: 3, term: "Le fume-cigarette", def: "Accessoire de la garçonne. Fumer en public devient un acte d'affirmation." },
+            { id: 57, mod: 3, term: "Androgynie", def: "Brouillage des frontières masculin/féminin (tailleur-pantalon, cravate)." },
+            { id: 58, mod: 3, term: "Bas de soie/rayonne", def: "Deviennent essentiels car les jambes sont montrées. Couleur chair." },
+            { id: 59, mod: 3, term: "Cloche (Chapeau)", def: "Chapeau emboîtant, emblématique de la silhouette années 20." },
+            { id: 60, mod: 3, term: "Années Folles", def: "Période d'effervescence culturelle et de libération des mœurs après 1918." },
+
+            // MODULE 4 : INDUSTRIE & MARQUES
+            { id: 61, mod: 4, term: "Petit Bateau", def: "Marque française. Invente la culotte sans jambes en 1918 (coup de ciseaux)." },
+            { id: 62, mod: 4, term: "Confection industrielle", def: "Passage du sur-mesure au prêt-à-porter produit en série." },
+            { id: 63, mod: 4, term: "Babygro", def: "Marque américaine (brevet). Combinaison en tissu éponge extensible." },
+            { id: 64, mod: 4, term: "Prisunic", def: "Chaîne de magasins. Démocratise la mode 'tendance' et pas chère (années 60)." },
+            { id: 65, mod: 4, term: "Jeanne Lanvin (Logo)", def: "Logo représentant la mère et la fille, dessiné par Paul Iribe." },
+            { id: 66, mod: 4, term: "Bonpoint", def: "Marque créée en 1975. Symbole du luxe pour enfants, style classique chic." },
+            { id: 67, mod: 4, term: "Cachet de la poste", def: "Utilisé par Catimini dans ses pubs pour évoquer le voyage." },
+            { id: 68, mod: 4, term: "Guide des tailles", def: "Standardisation nécessaire pour la vente à distance et le prêt-à-porter." },
+            { id: 69, mod: 4, term: "Okaïdi / Tape à l'œil", def: "Marques du groupe IdKids (Nord de la France), leaders du marché accessible." },
+            { id: 70, mod: 4, term: "Baby Dior", def: "Ligne enfant de la maison Dior. Inaugure le luxe pour enfants (Grace Kelly cliente)." },
+            { id: 71, mod: 4, term: "Maille / Jersey", def: "Matières clés pour l'enfant car extensibles et confortables (sous-vêtements, T-shirts)." },
+            { id: 72, mod: 4, term: "Ladybird", def: "Marque anglaise (groupe Pasold) pionnière dans le vêtement enfant industriel." },
+            { id: 73, mod: 4, term: "Catalogue de vente", def: "Outil majeur de diffusion de la mode (La Redoute, Les 3 Suisses)." },
+            { id: 74, mod: 4, term: "Licence", def: "Utilisation de personnages (ex: Mickey, Super Mario) sur les vêtements." },
+            { id: 75, mod: 4, term: "Cacharel", def: "Marque utilisant l'imprimé Liberty, très populaire pour les filles dans les années 70." },
+            { id: 76, mod: 4, term: "Uniforme scolaire (Blouse)", def: "Vêtement obligatoire longtemps en France pour gommer les inégalités sociales." },
+            { id: 77, mod: 4, term: "Marketing enfant", def: "L'enfant devient prescripteur de ses propres achats." },
+            { id: 78, mod: 4, term: "Fast Fashion", def: "Mode jetable et rapide (Zara, H&M, Primark) dominant le marché actuel." },
+            { id: 79, mod: 4, term: "New Man", def: "Marque (années 70/80) connue pour ses vêtements solides et son logo ambigramme." },
+            { id: 80, mod: 4, term: "Kickers", def: "Chaussures emblématiques de la 'génération jeans', colorées et solides." },
+
+            // MODULE 5 : VERS L'UNISEXE
+            { id: 81, mod: 5, term: "Le Jeans", def: "Vêtement de travail devenu l'uniforme unisexe de la jeunesse mondiale." },
+            { id: 82, mod: 5, term: "Le T-Shirt", def: "Sous-vêtement militaire devenu vêtement de dessus unisexe incontournable." },
+            { id: 83, mod: 5, term: "Youthquake", def: "Terme de Diana Vreeland (1965) désignant l'explosion de la culture jeune." },
+            { id: 84, mod: 5, term: "Mode Ado", def: "Émergence d'une mode spécifique pour les adolescents (ni enfant, ni adulte) dans les 60s." },
+            { id: 85, mod: 5, term: "Mini-jupe", def: "Créée par Mary Quant / Courrèges. Symbole de la libération sexuelle." },
+            { id: 86, mod: 5, term: "Unisexe (Années 70)", def: "Mode où garçons et filles portent les mêmes vêtements (pantalons pat d'eph, cols roulés)." },
+            { id: 87, mod: 5, term: "Non-binaire / No Gender", def: "Tendance actuelle refusant la distinction des genres dans le vêtement." },
+            { id: 88, mod: 5, term: "Marketing genré", def: "Segmentation forte (Rose/Paillettes vs Bleu/Héros) critiquée aujourd'hui." },
+            { id: 89, mod: 5, term: "Campagne anti-sexiste", def: "Actions (ex: affiches dans le métro) pour dénoncer les stéréotypes dans les jouets/mode." },
+            { id: 90, mod: 5, term: "Salut les Copains", def: "Magazine et émission radio vecteur de la mode Yéyé." },
+            { id: 91, mod: 5, term: "Pantalon pour femme", def: "Se banalise totalement à partir des années 60/70 (Yves Saint Laurent)." },
+            { id: 92, mod: 5, term: "Mixité scolaire", def: "Généralisée dans les années 60/70, favorise le rapprochement des styles vestimentaires." },
+            { id: 93, mod: 5, term: "Grungemode", def: "Style négligé des années 90 (Nirvana), souvent unisexe (chemise flanelle)." },
+            { id: 94, mod: 5, term: "Sneakers", def: "Baskets. La chaussure universelle et unisexe contemporaine." },
+            { id: 95, mod: 5, term: "Loi 2013", def: "Abrogation officielle de la loi interdisant le pantalon aux femmes à Paris." },
+            { id: 96, mod: 5, term: "Journée de la jupe", def: "Action dans les lycées où les garçons portent la jupe pour dénoncer le sexisme." },
+            { id: 97, mod: 5, term: "Cécile Duflot", def: "Ministre huée à l'Assemblée Nationale (2012) pour avoir porté une robe à fleurs." },
+            { id: 98, mod: 5, term: "Melania Trump / B. Macron", def: "Usage politique du vêtement (talons hauts vs baskets) analysé dans les médias." },
+            { id: 99, mod: 5, term: "Vêtement 'Cool'", def: "Valeur suprême de la mode ado (marque, logo, appartenance au groupe)." },
+            { id: 100, mod: 5, term: "Rose pour garçons", def: "Tentative de réintroduction du rose dans le vestiaire masculin (chemises, polos)." }
+        ];
+
+        const quizData = [
+            // MODULE 1
+            { q: "Qui a instauré la mode des talons rouges à la cour ?", options: ["Henri IV", "Louis XIV", "Napoléon"], correct: 1, explanation: "Louis XIV portait des talons rouges, privilège réservé aux nobles proches du roi.", mod: 1 },
+            { q: "Qu'est-ce que la 'Grande Renonciation' au XIXe s. ?", options: ["L'abandon du pantalon", "L'abandon par les hommes de la couleur et de la parure", "La fin du corset"], correct: 1, explanation: "Les hommes adoptent le costume sombre et sobre, laissant la parure aux femmes.", mod: 1 },
+            { q: "Quel accessoire féminin du XIXe est une 'cage' ?", options: ["Le vertugadin", "La crinoline", "Le hennin"], correct: 1, explanation: "La crinoline est une structure métallique donnant un volume immense à la jupe.", mod: 1 },
+            { q: "En quelle année l'interdiction du pantalon pour les femmes à Paris a-t-elle été abrogée ?", options: ["1945", "1968", "2013"], correct: 2, explanation: "Bien que tombée en désuétude, l'ordonnance de 1800 n'a été officiellement abrogée qu'en 2013.", mod: 1 },
+            { q: "Quelle partie du corps est cachée par les 'Bloomers' ?", options: ["La tête", "Les jambes", "Les mains"], correct: 1, explanation: "C'est un pantalon bouffant pour le sport (vélo) ou la réforme vestimentaire.", mod: 1 },
+            { q: "Les femmes tondues en 1945 le sont pour :", options: ["Mode", "Hygiène", "Punition (collaboration)"], correct: 2, explanation: "C'est une humiliation genrée : on leur enlève leur attribut de séduction.", mod: 1 },
+            { q: "À la Renaissance, la barbe est :", options: ["Interdite", "Signe de virilité", "Réservée aux paysans"], correct: 1, explanation: "Elle est très à la mode (François Ier, Henri VIII) comme signe de pouvoir.", mod: 1 },
+            { q: "Le 'Stiletto' désigne :", options: ["Un poignard", "Un talon aiguille", "Un chapeau"], correct: 1, explanation: "Un talon très fin et haut, symbole de la mode des années 50.", mod: 1 },
+            { q: "Quel peintre a représenté 'La Madeleine' aux longs cheveux ?", options: ["Picasso", "Le Titien", "Mondrian"], correct: 1, explanation: "Le Titien (Renaissance) utilise les cheveux longs pour signifier la sensualité et le repentir.", mod: 1 },
+            { q: "Quel couturier a fait défiler des hommes en jupe ?", options: ["Dior", "Jean Paul Gaultier", "Chanel"], correct: 1, explanation: "JPG a tenté de briser ce tabou masculin dans les années 80.", mod: 1 },
+
+            // MODULE 2
+            { q: "Jusqu'à quel âge les garçons portaient-ils la robe (autrefois) ?", options: ["1 an", "6-7 ans", "15 ans"], correct: 1, explanation: "Jusqu'à l'âge de raison ou 'breeching', pour faciliter la propreté.", mod: 2 },
+            { q: "Quel est le but de l'emmaillotement ancien ?", options: ["Punir l'enfant", "Le faire grandir droit", "Le cacher"], correct: 1, explanation: "On pensait que le corps du bébé était mou et devait être redressé.", mod: 2 },
+            { q: "Le 'breeching' correspond à :", options: ["La naissance", "Le passage au pantalon", "Le mariage"], correct: 1, explanation: "C'est le moment où le garçon quitte la robe pour la culotte (breeches).", mod: 2 },
+            { q: "Le 'Skeleton suit' est :", options: ["Un déguisement", "Un costume de garçon souple (XVIIIe)", "Un pyjama"], correct: 1, explanation: "Un vêtement boutonné haut, confortable, influencé par les Lumières.", mod: 2 },
+            { q: "Le costume marin vient de :", options: ["La France", "L'Angleterre (Reine Victoria)", "La Russie"], correct: 1, explanation: "Popularisé après que le Prince de Galles l'a porté en 1846.", mod: 2 },
+            { q: "Au Moyen Âge, la couleur bleue était pour :", options: ["Les garçons", "Les filles (Vierge Marie)", "Les deux"], correct: 1, explanation: "Associée à Marie, elle était souvent féminine. L'inversion date du XXe s.", mod: 2 },
+            { q: "Le 'bourrelet' servait à :", options: ["Décorer", "Protéger la tête du bébé", "Tenir chaud"], correct: 1, explanation: "Un casque rembourré pour l'apprentissage de la marche.", mod: 2 },
+            { q: "Qui a écrit 'L'Émile' (critique des langes) ?", options: ["Voltaire", "Rousseau", "Hugo"], correct: 1, explanation: "Jean-Jacques Rousseau prônait le retour à la nature et la liberté de mouvement.", mod: 2 },
+            { q: "Le rose était autrefois considéré comme :", options: ["Un rouge pâle (viril)", "Une couleur de fille", "Une couleur de deuil"], correct: 0, explanation: "Dérivé du rouge, couleur de guerre, il était souvent attribué aux garçons.", mod: 2 },
+            { q: "Le tablier à l'école servait à :", options: ["Protéger les vêtements", "Punir", "Distinguer les riches"], correct: 0, explanation: "Et aussi à gommer les différences sociales (uniforme républicain).", mod: 2 },
+
+            // MODULE 3
+            { q: "Quel roman a lancé le mythe de la garçonne ?", options: ["Gigi", "La Garçonne", "Chéri"], correct: 1, explanation: "Roman de Victor Margueritte (1922), gros scandale à sa sortie.", mod: 3 },
+            { q: "Quelle est la coupe de cheveux emblématique des années 20 ?", options: ["Le chignon", "La coupe au carré / à la garçonne", "Les tresses"], correct: 1, explanation: "Les femmes coupent leurs cheveux pour la première fois massivement.", mod: 3 },
+            { q: "Quelle couturière est associée au style garçonne ?", options: ["Vionnet", "Chanel", "Dior"], correct: 1, explanation: "Coco Chanel a imposé le jersey, le confort et la ligne épurée.", mod: 3 },
+            { q: "La 'Petite Robe Noire' date de :", options: ["1910", "1926", "1950"], correct: 1, explanation: "Lancée par Chanel dans Vogue en 1926.", mod: 3 },
+            { q: "Quel produit Jean Patou lance-t-il pour la peau ?", options: ["Crème Simon", "Huile de Chaldée", "Nivea"], correct: 1, explanation: "La première huile solaire, car le bronzage devient à la mode.", mod: 3 },
+            { q: "Suzanne Lenglen était une championne de :", options: ["Golf", "Tennis", "Natation"], correct: 1, explanation: "Elle a révolutionné la tenue de sport (jupes courtes, bandeau).", mod: 3 },
+            { q: "La silhouette des années 20 est :", options: ["En sablier (taille fine)", "Tubulaire (droite)", "Trapèze"], correct: 1, explanation: "On gomme la poitrine et les hanches pour une ligne androgyne.", mod: 3 },
+            { q: "Pour les conservateurs, la garçonne représente :", options: ["Le progrès", "La dissolution des mœurs", "L'avenir"], correct: 1, explanation: "Elle est accusée de ne pas vouloir d'enfants et d'imiter les hommes.", mod: 3 },
+            { q: "Qui a écrit 'L'Allure de Chanel' ?", options: ["Colette", "Paul Morand", "Proust"], correct: 1, explanation: "Paul Morand a recueilli les mémoires de Chanel.", mod: 3 },
+            { q: "Quel accessoire est typique de la garçonne ?", options: ["L'éventail", "Le fume-cigarette", "Le corset"], correct: 1, explanation: "Fumer en public était une transgression majeure.", mod: 3 },
+
+            // MODULE 4
+            { q: "Quelle marque a inventé la petite culotte 'moderne' ?", options: ["Dim", "Petit Bateau", "Absorba"], correct: 1, explanation: "En 1918, en coupant les jambes des caleçons longs.", mod: 4 },
+            { q: "Le Babygro est :", options: ["Un jouet", "Une combinaison extensible", "Une chaussure"], correct: 1, explanation: "Vêtement révolutionnaire en éponge pour les bébés (années 50/60).", mod: 4 },
+            { q: "Quelle enseigne a démocratisé la mode enfantine stylée ?", options: ["Galeries Lafayette", "Prisunic", "Tati"], correct: 1, explanation: "Prisunic proposait du design abordable dans les années 60/70.", mod: 4 },
+            { q: "Jeanne Lanvin a commencé en habillant :", options: ["Sa mère", "Sa fille Marguerite", "Des poupées"], correct: 1, explanation: "Le logo de la marque représente d'ailleurs la mère et la fille.", mod: 4 },
+            { q: "Quelle marque de luxe a lancé une ligne enfant dès 1967 ?", options: ["Chanel", "Dior (Baby Dior)", "Hermès"], correct: 1, explanation: "Inaugurée par Grace Kelly.", mod: 4 },
+            { q: "Quelle marque anglaise est pionnière du vêtement industriel enfant ?", options: ["Ladybird", "Burberry", "Marks & Spencer"], correct: 0, explanation: "Ladybird (groupe Pasold) a industrialisé la production.", mod: 4 },
+            { q: "Le 'Guide des tailles' sert à :", options: ["Standardiser la production", "Punir les enfants", "Décorer l'étiquette"], correct: 0, explanation: "Indispensable pour le prêt-à-porter et la vente à distance.", mod: 4 },
+            { q: "Quelle matière a permis l'essor du sous-vêtement confortable ?", options: ["La soie", "Le coton (maille/jersey)", "Le lin"], correct: 1, explanation: "Le tricot de coton est élastique et doux.", mod: 4 },
+            { q: "Le logo 'Cachet de la poste' est associé à :", options: ["Okaïdi", "Catimini", "Sergent Major"], correct: 1, explanation: "Utilisé dans leurs campagnes sur le thème du voyage.", mod: 4 },
+            { q: "Quelle marque a popularisé l'imprimé fleuri (Liberty) ?", options: ["Cacharel", "Benetton", "Gap"], correct: 0, explanation: "Très mode dans les années 70.", mod: 4 },
+
+            // MODULE 5
+            { q: "Le 'Youthquake' désigne :", options: ["Un tremblement de terre", "L'explosion de la culture jeune (60s)", "Une danse"], correct: 1, explanation: "Terme inventé par Diana Vreeland pour décrire l'influence des jeunes.", mod: 5 },
+            { q: "Quel vêtement devient l'uniforme mondial de la jeunesse ?", options: ["Le costume", "Le Jeans", "Le kilt"], correct: 1, explanation: "Issu du travail, il devient le symbole de la rébellion puis de la norme.", mod: 5 },
+            { q: "Qui a popularisé la mini-jupe ?", options: ["Dior", "Mary Quant / Courrèges", "Chanel"], correct: 1, explanation: "Dans les années 60, à Londres et Paris.", mod: 5 },
+            { q: "La mode 'Unisexe' des années 70 se caractérise par :", options: ["Le retour du corset", "Le pantalon pour tous", "Les jupes pour hommes"], correct: 1, explanation: "Hommes et femmes portent des jeans, des cols roulés, des cheveux longs.", mod: 5 },
+            { q: "Le 'Marketing genré' consiste à :", options: ["Vendre la même chose à tous", "Segmenter l'offre (Rose/Fille vs Bleu/Garçon)", "Ne rien vendre"], correct: 1, explanation: "Très fort dans les années 90/2000 (le rayon rose vs le rayon bleu).", mod: 5 },
+            { q: "Qu'est-ce que le 'No Gender' ?", options: ["Refus des vêtements", "Refus de la distinction de genre dans la mode", "Mode pour aliens"], correct: 1, explanation: "Tendance actuelle proposant des vêtements neutres.", mod: 5 },
+            { q: "La mixité scolaire s'est généralisée :", options: ["En 1900", "Dans les années 60/70", "En 2000"], correct: 1, explanation: "Cela a favorisé le rapprochement des styles vestimentaires.", mod: 5 },
+            { q: "Quelle ministre a été huée pour sa robe en 2012 ?", options: ["Simone Veil", "Cécile Duflot", "Ségolène Royal"], correct: 1, explanation: "Preuve que le vêtement féminin reste un sujet politique sensible.", mod: 5 },
+            { q: "Le style 'Grunge' (années 90) est :", options: ["Très soigné", "Négligé et unisexe", "Futuriste"], correct: 1, explanation: "Chemises à carreaux, jeans déchirés, pour filles et garçons.", mod: 5 },
+            { q: "Quelle chaussure est devenue universelle aujourd'hui ?", options: ["Le mocassin", "La sneaker (basket)", "La botte"], correct: 1, explanation: "Portée par tous les genres et tous les âges.", mod: 5 }
+        ];
+
+        // --- GLOBAL VARIABLES ---
+        let activeDeck = [];
+        let currentCardIndex = 0;
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabId, navElement) {
+            document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            navElement.classList.add('active');
+            
+            window.scrollTo(0,0);
+        }
+
+        // --- THEME TOGGLE ---
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // --- FLASHCARDS LOGIC ---
+        function startDeck(mod) {
+            // Filter cards
+            if (mod === 'all') {
+                activeDeck = flashcardsData;
+            } else {
+                activeDeck = flashcardsData.filter(card => card.mod === mod);
+            }
+            
+            // Randomize order
+            activeDeck = activeDeck.sort(() => Math.random() - 0.5);
+
+            // Reset state
+            currentCardIndex = 0;
+            
+            // UI Switch
+            document.getElementById('deck-selection').style.display = 'none';
+            document.getElementById('flashcard-player').style.display = 'flex';
+            
+            showCard(0);
+        }
+
+        function closeDeck() {
+            document.getElementById('flashcard-player').style.display = 'none';
+            document.getElementById('deck-selection').style.display = 'grid';
+        }
+
+        function showCard(index) {
+            const inner = document.getElementById('card-inner');
+            const card = activeDeck[index];
+            
+            // Reset flip state
+            inner.classList.remove('is-flipped');
+
+            // Update content
+            document.getElementById('fc-tag').className = `tag tag-mod${card.mod}`;
+            document.getElementById('fc-tag').innerText = `Mod ${card.mod}`;
+            // Set tag background color dynamically
+            const colorVar = getComputedStyle(document.documentElement).getPropertyValue(`--mod${card.mod}`).trim();
+            document.getElementById('fc-tag').style.backgroundColor = colorVar;
+
+            document.getElementById('fc-term').innerText = card.term;
+            document.getElementById('fc-def').innerText = card.def;
+            
+            // Update color back
+            const backFace = document.querySelector('.flashcard-back');
+            backFace.style.borderTopColor = colorVar;
+
+            // Update Progress
+            document.getElementById('fc-progress').innerText = `${index + 1} / ${activeDeck.length}`;
+        }
+
+        function flipCard() {
+            document.getElementById('card-inner').classList.toggle('is-flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < activeDeck.length - 1) {
+                currentCardIndex++;
+                showCard(currentCardIndex);
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                showCard(currentCardIndex);
+            }
+        }
+
+        // --- QCM LOGIC ---
+        function renderQuiz() {
+            const list = document.getElementById('quiz-list');
+            list.innerHTML = '';
+
+            quizData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card border-mod' + item.mod;
+                card.style.borderLeft = `5px solid var(--mod${item.mod})`;
+                card.innerHTML = `
+                    <span class="tag tag-mod${item.mod}" style="background-color: var(--mod${item.mod})">Mod ${item.mod}</span>
+                    <div class="quiz-question">${index + 1}. ${item.q}</div>
+                    <div class="quiz-options">
+                        ${item.options.map((opt, i) => `
+                            <div class="quiz-option" onclick="checkAnswer(this, ${i}, ${item.correct}, '${item.explanation.replace(/'/g, "\\'")}')">${opt}</div>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-feedback"></div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function checkAnswer(optionDiv, selectedIndex, correctIndex, explanation) {
+            const parent = optionDiv.parentElement;
+            const feedback = parent.nextElementSibling;
+            
+            // Disable interactions
+            Array.from(parent.children).forEach(child => child.onclick = null);
+
+            if (selectedIndex === correctIndex) {
+                optionDiv.classList.add('correct');
+                feedback.innerHTML = `<strong>Correct !</strong> ${explanation}`;
+                feedback.style.color = "#27ae60"; // Green
+                feedback.style.borderLeftColor = "#2ecc71";
+            } else {
+                optionDiv.classList.add('wrong');
+                parent.children[correctIndex].classList.add('correct');
+                feedback.innerHTML = `<strong>Faux.</strong> ${explanation}`;
+                feedback.style.color = "#c0392b"; // Red
+                feedback.style.borderLeftColor = "#e74c3c";
+            }
+            feedback.style.display = 'block';
+        }
+
+        // INIT
+        renderQuiz();
+
+    </script>
+</body>
+</html>
